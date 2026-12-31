@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MOTIONKEY — Move Naturally. Control Digitally.</title>
+
+    <meta name="description" content="MOTIONKEY is an open-source gesture technology platform exploring touch-free digital interactions.">
+
+    <meta name="robots" content="index, follow">
+
+<link rel="icon" type="image/png" href="images/favicon.png">
+
+<link rel="apple-touch-icon" href="images/favicon.png">
+
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080b12;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        header {
+    height: 80px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: rgba(8, 11, 18, 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid rgba(85, 214, 255, 0.12);
+    transition: border-color 0.3s ease;
+}
+
+        .logo {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    cursor: default;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 12px #55d6ff55);
+}
+
+        .logo span {
+            color: #55d6ff;
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        nav a {
+    color: #aeb8c9;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    position: relative;
+    padding: 8px 0;
+    transition: color 0.3s ease;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #55d6ff, #9a8cff);
+    transition: width 0.3s ease;
+}
+
+nav a:hover {
+    color: white;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+        .hero {
+    min-height: 650px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+    background:
+        radial-gradient(ellipse at 30% 40%, #12314b 0%, transparent 55%),
+        radial-gradient(ellipse at 75% 60%, #24204b 0%, transparent 50%);
+    background-size: 150% 150%;
+    animation: heroGlow 12s ease-in-out infinite alternate;
+}
+
+@keyframes heroGlow {
+    from {
+        background-position: 0% 50%;
+    }
+    to {
+        background-position: 100% 50%;
+    }
+}
+
+        .tag {
+            color: #55d6ff;
+            border: 1px solid #55d6ff55;
+            padding: 9px 18px;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+    font-size: clamp(48px, 8vw, 100px);
+    font-weight: 800;
+    letter-spacing: -5px;
+    line-height: 1.05;
+    animation: headingReveal 1s ease-out both;
+}
+
+@keyframes headingReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+        h1 span {
+            background: linear-gradient(90deg, #55d6ff, #9a8cff);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+    max-width: 620px;
+    color: #aeb8c9;
+    font-size: 18px;
+    line-height: 1.8;
+    margin: 28px 0;
+    animation: contentReveal 1s ease-out 0.25s both;
+}
+
+.actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: contentReveal 1s ease-out 0.45s both;
+}
+
+@keyframes contentReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+    padding: 15px 27px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.primary {
+    background: linear-gradient(110deg, #55d6ff, #8b9cff);
+    color: #07111b;
+    box-shadow: 0 5px 22px #55d6ff25;
+}
+
+.secondary {
+    border: 1px solid #ffffff35;
+    color: white;
+    background: #ffffff05;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+}
+
+.primary:hover {
+    box-shadow: 0 10px 30px #55d6ff45;
+}
+
+.secondary:hover {
+    border-color: #55d6ff;
+    background: #55d6ff12;
+}
+
+        .section {
+    padding: 110px 8%;
+    text-align: center;
+    position: relative;
+    scroll-margin-top: 90px;
+}
+
+.section + .section {
+    border-top: 1px solid rgba(255, 255, 255, 0.035);
+}
+
+        .section h2 {
+    font-size: 40px;
+    margin-bottom: 18px;
+    letter-spacing: -1px;
+    background: linear-gradient(90deg, #ffffff, #a9c8e8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+        .section-intro {
+            color: #9ba9bd;
+            max-width: 650px;
+            line-height: 1.8;
+            margin: auto;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 55px;
+        }
+
+        .feature {
+    background: linear-gradient(145deg, #131f32, #0d1523);
+    border: 1px solid #ffffff15;
+    border-radius: 18px;
+    padding: 35px 25px;
+    text-align: left;
+    transition: transform 0.3s ease, border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.feature:hover {
+    transform: translateY(-10px);
+    border-color: #55d6ff80;
+    box-shadow:
+        0 18px 40px #0006,
+        0 0 20px #55d6ff12;
+}
+
+        .feature .number {
+            color: #55d6ff;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .feature h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .feature p {
+            color: #9ba9bd;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .demo {
+    background:
+        radial-gradient(ellipse at top, #1b3048, transparent 70%),
+        linear-gradient(145deg, #101d30, #0b1220);
+    border: 1px solid #55d6ff25;
+    border-radius: 22px;
+    max-width: 800px;
+    margin: 45px auto 0;
+    padding: 55px 25px;
+    box-shadow: 0 20px 60px #0004;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.demo:hover {
+    transform: translateY(-5px);
+    border-color: #55d6ff65;
+}
+
+        .demo-circle {
+    width: 115px;
+    height: 115px;
+    border: 1px solid #55d6ff80;
+    border-radius: 50%;
+    margin: 0 auto 25px;
+    display: grid;
+    place-items: center;
+    font-size: 42px;
+    color: #55d6ff;
+    background: radial-gradient(circle, #55d6ff18, #101827 75%);
+    box-shadow:
+        0 0 30px #55d6ff20,
+        inset 0 0 25px #55d6ff10;
+    transition: transform 0.4s ease;
+}
+
+.demo:hover .demo-circle {
+    transform: rotate(12deg) scale(1.06);
+}
+
+        .demo p {
+            color: #aeb8c9;
+            line-height: 1.7;
+        }
+        .privacy-note {
+    margin-top: 22px;
+    padding: 12px;
+    border-top: 1px solid #ffffff12;
+    color: #8fa3b8 !important;
+    font-size: 12px !important;
+    line-height: 1.7;
+}
+
+        .demo-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 18px 0;
+    padding: 8px 14px;
+    border: 1px solid #55d6ff35;
+    border-radius: 30px;
+    background: #55d6ff0b;
+    color: #55d6ff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.demo-status span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #55d6ff;
+    box-shadow: 0 0 10px #55d6ff;
+    animation: statusPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 10px #55d6ff;
+    }
+    50% {
+        opacity: 0.45;
+        box-shadow: 0 0 3px #55d6ff;
+    }
+}
+
+        footer {
+            border-top: 1px solid #ffffff15;
+            padding: 35px 8%;
+            text-align: center;
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .footer-brand {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.footer-brand span {
+    color: #55d6ff;
+}
+
+footer p {
+    margin-top: 12px;
+}
+
+.founder {
+    color: #aeb8c9;
+    font-size: 13px;
+}
+
+.copyright {
+    color: #718096;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+        @media (max-width: 750px) {
+
+    header {
+        min-height: 85px;
+        height: auto;
+        padding: 18px 5%;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    nav a {
+    font-size: 13px;
+    padding: 10px 5px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+}
+
+    .hero {
+    min-height: 600px;
+    padding: 85px 20px 75px;
+    gap: 5px;
+}
+
+    h1 {
+    font-size: clamp(38px, 10vw, 58px);
+    letter-spacing: -2px;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+}
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+}
+
+.actions .btn {
+    width: 100%;
+    max-width: 290px;
+    text-align: center;
+}
+
+.demo .btn {
+    display: inline-block;
+    max-width: 100%;
+    padding: 15px 18px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+    .features {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 38px;
+}
+
+.feature {
+    padding: 28px 22px;
+    border-radius: 16px;
+}
+
+.feature h3 {
+    font-size: 20px;
+}
+
+    .section {
+        padding: 75px 6%;
+    }
+
+    .section h2 {
+        font-size: 32px;
+    }
+
+
+    .demo {
+    padding: 40px 16px;
+    margin-top: 35px;
+    border-radius: 18px;
+}
+
+.demo h3 {
+    font-size: 21px;
+}
+
+.demo p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+footer {
+    padding: 35px 18px;
+    line-height: 1.8;
+}
+
+.footer-brand {
+    font-size: 23px;
+}
+
+.founder {
+    font-size: 12px;
+}
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MOTION<span>KEY</span></div>
+
+    <nav>
+    <a href="about.html">About</a>
+    <a href="#technology">Technology</a>
+    <a href="#demo">Demo</a>
+</nav>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="tag">THE FUTURE OF INTERACTION</div>
+
+        <h1>
+            Move Naturally.<br>
+            <span>Control Digitally.</span>
+        </h1>
+
+        <p>
+            A new way to interact with technology.
+            MOTIONKEY explores intelligent gesture recognition
+            to make digital experiences more natural.
+        </p>
+
+        <div class="actions">
+            <a href="#demo" class="btn primary">Explore MOTIONKEY</a>
+            <a href="#technology" class="btn secondary">Discover Technology</a>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <h2>Beyond Touch.</h2>
+
+        <p class="section-intro">
+            Imagine interacting with digital experiences through
+            natural hand movements. MOTIONKEY is building toward
+            that possibility with gesture recognition technology.
+        </p>
+    </section>
+
+    <section class="section" id="technology">
+        <h2>One Engine. Many Possibilities.</h2>
+
+        <p class="section-intro">
+            A gesture technology platform designed for users
+            and developers.
+        </p>
+
+        <div class="features">
+
+            <div class="feature">
+                <div class="number">01 / ENGINE</div>
+                <h3>Gesture Engine</h3>
+                <p>
+                    Recognize hand movements and translate
+                    them into digital commands.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="number">02 / STUDIO</div>
+                <h3>Interactive Studio</h3>
+                <p>
+                    Explore and experiment with touch-free
+                    interactions through a visual playground.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="number">03 / SDK</div>
+                <h3>Developer SDK</h3>
+                <p>
+                    Give developers tools to integrate
+                    gesture interactions into their projects.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section" id="demo">
+        <h2>Experience a New Interaction.</h2>
+
+        <p class="section-intro">
+    Experience a browser-based virtual desktop designed
+    for natural, camera-based gesture interactions.
+</p>
+
+        <div class="demo">
+            <div class="demo-circle">✦</div>
+
+            <h3>Gesture Playground</h3>
+            <div class="demo-status">
+    <span></span>
+    INTERACTIVE EXPERIENCE
+</div>
+
+            <br>
+
+            <p>
+                We are preparing the first live camera-based
+                gesture recognition experience.
+            </p>
+            <p class="privacy-note">
+    🔒 Camera processing happens locally in your browser.
+    Your video is not uploaded.
+</p>
+
+            <br><br>
+
+<a href="desktop.html" class="btn primary">
+    Launch Virtual Desktop →
+</a>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-brand">MOTION<span>KEY</span></div>
+
+    <p>Move Naturally. Control Digitally.</p>
+
+    <p class="founder">
+        Founded &amp; Developed by Siva Ganesh.N
+    </p>
+
+    <p class="copyright">
+        © 2027 MOTIONKEY. All rights reserved.
+    </p>
+</footer>
+
+</body>
+</html>

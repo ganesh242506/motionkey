@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About MOTIONKEY | Vision, Technology & Founder</title>
+
+    <meta name="description" content="Discover MOTIONKEY, its vision for natural gesture-based interaction, and its founder Siva Ganesh.N.">
+
+    <meta name="robots" content="index, follow">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="About MOTIONKEY | Vision, Technology & Founder">
+<meta property="og:description" content="Discover MOTIONKEY and its vision for natural gesture-based interaction.">
+<meta property="og:url" content="https://YOUR-DOMAIN/about.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="About MOTIONKEY">
+<meta name="twitter:description" content="Explore MOTIONKEY's vision, gesture technology and founder.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080b12;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        header {
+            min-height: 80px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(8, 11, 18, 0.9);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid #ffffff15;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .logo span,
+        .footer-brand span {
+            color: #55d6ff;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+        }
+
+        nav a {
+            color: #aeb8c9;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #55d6ff;
+        }
+
+        .hero {
+            min-height: 460px;
+            padding: 90px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background:
+                radial-gradient(ellipse at 30% 40%, #12314b, transparent 55%),
+                radial-gradient(ellipse at 75% 60%, #24204b, transparent 50%);
+        }
+
+        .tag {
+            color: #55d6ff;
+            border: 1px solid #55d6ff55;
+            border-radius: 30px;
+            padding: 9px 18px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: clamp(42px, 7vw, 75px);
+            line-height: 1.1;
+            letter-spacing: -3px;
+        }
+
+        h1 span {
+            background: linear-gradient(90deg, #55d6ff, #9a8cff);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin-top: 25px;
+            color: #aeb8c9;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .section {
+            padding: 90px 8%;
+            text-align: center;
+        }
+
+        .section h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #ffffff, #55d6ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+        .section-intro {
+            max-width: 700px;
+            margin: auto;
+            color: #aeb8c9;
+            line-height: 1.9;
+        }
+
+        .profile {
+    max-width: 850px;
+    margin: 45px auto 0;
+    padding: 42px;
+    text-align: left;
+    border: 1px solid rgba(85, 214, 255, 0.2);
+    border-radius: 22px;
+    background: linear-gradient(
+        145deg,
+        rgba(25, 43, 65, 0.95),
+        rgba(13, 21, 35, 0.98)
+    );
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease, border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.profile:hover {
+    transform: translateY(-5px);
+    border-color: rgba(85, 214, 255, 0.5);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+}
+
+        .profile h3 {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+        .role {
+    display: inline-block;
+    color: #55d6ff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    margin-bottom: 25px;
+    border: 1px solid #55d6ff35;
+    border-radius: 30px;
+    background: #55d6ff0c;
+    letter-spacing: 0.3px;
+}
+
+        .profile h4 {
+    font-size: 18px;
+    color: #55d6ff;
+    margin: 22px 0 14px;
+    letter-spacing: 0.5px;
+}
+
+        .profile p {
+    color: #b8c5d8;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 5px;
+}
+
+        .divider {
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        #55d6ff65,
+        #ffffff15,
+        transparent
+    );
+    margin: 25px 0;
+}
+
+        .actions {
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 25px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            background: linear-gradient(110deg, #55d6ff, #8b9cff);
+            color: #07111b;
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+        }
+
+        footer {
+            padding: 35px 8%;
+            border-top: 1px solid #ffffff15;
+            text-align: center;
+            color: #718096;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .footer-brand {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: white;
+        }
+
+        @media (max-width: 750px) {
+            header {
+    min-height: 85px;
+    height: auto;
+    padding: 18px 5%;
+    flex-direction: column;
+    gap: 12px;
+}
+
+nav {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+}
+
+nav a {
+    font-size: 13px;
+    padding: 10px 5px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+}
+
+            .hero {
+                min-height: 420px;
+                padding: 75px 20px;
+            }
+
+            h1 {
+    font-size: clamp(36px, 9vw, 54px);
+    letter-spacing: -2px;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+}
+
+            .section {
+                padding: 70px 6%;
+            }
+
+            .section h2 {
+                font-size: 29px;
+            }
+
+            .profile {
+    padding: 30px 22px;
+    border-radius: 16px;
+    overflow-wrap: break-word;
+}
+
+.profile h3 {
+    font-size: 24px;
+}
+
+.profile p {
+    font-size: 14px;
+    line-height: 1.9;
+}
+.profile h4 {
+    font-size: 17px;
+    margin-top: 20px;
+}
+
+.divider {
+    margin: 20px 0;
+}
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+        @media (hover: none) {
+    .profile:hover {
+        transform: none;
+        box-shadow: 0 20px 55px rgba(0, 0, 0, 0.35);
+        border-color: rgba(85, 214, 255, 0.2);
+    }
+}
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "About MOTIONKEY",
+  "description": "Learn about MOTIONKEY, its vision, gesture technology and founder.",
+  "mainEntity": {
+    "@type": "Organization",
+    "name": "MOTIONKEY",
+    "description": "A gesture-based digital interaction project.",
+    "founder": {
+      "@type": "Person",
+      "name": "Siva Ganesh.N",
+      "jobTitle": "Founder and Developer"
+    }
+  }
+}
+</script>  
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MOTION<span>KEY</span></div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#vision">Vision</a>
+        <a href="#technology">Technology</a>
+        <a href="#founder">Founder</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="tag">ABOUT MOTIONKEY</div>
+
+        <h1>
+            Beyond Touch.<br>
+            <span>Beyond Limits.</span>
+        </h1>
+
+        <p>
+            MOTIONKEY explores a more natural way to
+            interact with digital technology through
+            intelligent hand gesture recognition.
+        </p>
+    </section>
+
+    <section class="section" id="vision">
+        <h2>Our Vision</h2>
+
+        <p class="section-intro">
+            Our vision is to make digital interaction
+            more natural, accessible and intuitive.
+            We explore ways for people to communicate
+            with technology through simple hand movements
+            rather than relying only on traditional input.
+        </p>
+    </section>
+
+    <section class="section" id="technology">
+        <h2>Our Technology</h2>
+
+        <p class="section-intro">
+            MOTIONKEY uses browser-based computer vision
+            and hand landmark detection to explore
+            gesture-controlled digital experiences.
+            Our current Virtual Desktop demonstrates
+            camera-based interaction within a browser.
+        </p>
+    </section>
+
+    <section class="section" id="founder">
+        <h2>Founder & Developer</h2>
+
+        <div class="profile">
+
+            <h3>Siva Ganesh.N</h3>
+
+            <div class="role">
+                Founder & Developer — MOTIONKEY
+            </div>
+
+            <div class="divider"></div>
+
+            <h4>Education</h4>
+
+            <p>
+                Bachelor of Technology (B.Tech)
+            </p>
+
+            <p>
+                Artificial Intelligence & Machine Learning (AIML)
+            </p>
+
+            <p>
+                Vel Tech Rangarajan Dr. Sagunthala
+                R&D Institute of Science and Technology
+            </p>
+
+            <p>
+                Avadi, Chennai, Tamil Nadu, India
+            </p>
+
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Move Naturally. Control Digitally.</h2>
+
+        <p class="section-intro">
+            Explore the MOTIONKEY Virtual Desktop
+            and experience gesture-based interaction.
+        </p>
+
+        <div class="actions">
+            <a href="desktop.html" class="btn">
+                Explore Virtual Desktop →
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-brand">MOTION<span>KEY</span></div>
+
+    <p>Move Naturally. Control Digitally.</p>
+
+    <p>Founded &amp; Developed by Siva Ganesh.N</p>
+
+    <p>© 2027 MOTIONKEY. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
